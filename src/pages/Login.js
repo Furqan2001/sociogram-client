@@ -10,14 +10,14 @@ function Login() {
 
   const [errors, setErrors] = useState({});
   const [values, setValues] = useState({
-    username: "",
-    password: ""
+    username: "default",
+    password: "",
   });
 
   const onChange = (e) => {
     setValues({
       ...values,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -34,7 +34,7 @@ function Login() {
     onError(err) {
       setErrors(err.graphQLErrors[0].extensions.exception.errors);
     },
-    variables: values
+    variables: values,
   });
 
   return (
@@ -90,3 +90,5 @@ const LOGIN_USER = gql`
 `;
 
 export default Login;
+
+// haesase
